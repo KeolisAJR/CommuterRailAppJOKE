@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Commuter Rail App</title>
+    <link rel="icon" href="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ7pkNpMMWy0Imnk0JWUBjb_qZx-OMjUxpy5Q&s" type="image/png">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f0f0;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+        #app {
+            background-color: #fff;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            padding: 20px;
+            text-align: center;
+            width: 300px;
+        }
+        h1 {
+            color: #333;
+        }
+        select, button {
+            margin-top: 10px;
+            padding: 10px;
+            border-radius: 4px;
+            border: 1px solid #ccc;
+            width: 100%;
+        }
+        #message {
+            margin-top: 20px;
+            color: #cc0000;
+            transition: all 0.5s ease;
+            font-size: 14px;
+        }
+        .bounce {
+            animation: bounce 1s infinite;
+        }
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {transform: translateY(0);}
+            40% {transform: translateY(-10px);}
+            60% {transform: translateY(-5px);}
+        }
+    </style>
+</head>
+<body>
+    <div id="app">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ7pkNpMMWy0Imnk0JWUBjb_qZx-OMjUxpy5Q&s" alt="App Icon" style="width: 50px;">
+        <h1>Commuter Rail App</h1>
+        <select id="railLine">
+            <option value="">Select a rail line</option>
+            <option value="Fitchburg">Fitchburg Line</option>
+            <option value="Framingham">Framingham/Worcester Line</option>
+            <option value="Lowell">Lowell Line</option>
+            <option value="Franklin">Franklin Line</option>
+            <option value="Needham">Needham Line</option>
+            <option value="Haverhill">Haverhill Line</option>
+            <option value="Providence">Providence/Stoughton Line</option>
+            <option value="Newburyport">Newburyport/Rockport Line</option>
+            <option value="Middleborough">Middleborough/Lakeville Line</option>
+            <option value="Fairmount">Fairmount Line</option>
+            <option value="Greenbush">Greenbush Line</option>
+            <option value="Kingston">Kingston/Plymouth Line</option>
+        </select>
+        <button onclick="checkService()">Check Service</button>
+        <div id="message"></div>
+    </div>
+
+    <script>
+        function checkService() {
+            const railLine = document.getElementById('railLine').value;
+            const messageDiv = document.getElementById('message');
+            if (railLine) {
+                messageDiv.innerHTML = `You selected the ${railLine} Line. <br>Unfortunately, bad weather will make your service terrible! <br>Please cry responsibly.`;
+                messageDiv.classList.add('bounce');
+            } else {
+                messageDiv.innerHTML = 'Please select a rail line.';
+                messageDiv.classList.remove('bounce');
+            }
+        }
+    </script>
+</body>
+</html>
